@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果团小岛 · Pip Cove | 在线试玩</title>
+<meta name="description" content="把热带水果方块放进八乘八棋盘，填满行列就能收获水果。在线试玩果团小岛第一关。">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4f9f4;color:#104959;font:600 16px -apple-system,BlinkMacSystemFont,sans-serif}
+main{display:grid;grid-template-columns:50% 50%;min-height:100svh}
+aside{background:url(island.webp) center 47%/cover;display:flex;align-items:flex-start;padding:clamp(45px,8vh,100px) 4vw}
+article{display:flex;align-items:center;justify-content:center;padding:32px 0;background:linear-gradient(165deg,#fffceb,#e2fff6 50%,#92e4ee)}
+section{width:min(82%,450px,55vh)}h1{margin:5px 0 0;font-size:clamp(32px,3vw,60px);font-weight:950;letter-spacing:-.04em}small{color:#007f7c;font-size:14px;font-weight:800}p{line-height:1.55;margin:10px 0 18px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:#0c5368;text-underline-offset:4px}footer{font-size:13px;margin-top:26px}
+button{border:0;font:inherit;cursor:pointer;color:inherit;padding:0}button:focus-visible{outline:3px solid #ff9020}
+#board{background:linear-gradient(#87e5bc,#37c4ad);border:3px solid white;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:9px;border-radius:6%;box-shadow:0 5px #107b73,0 10px 19px #11697525}
+#board button{position:relative;background:#209c90;aspect-ratio:1;border-radius:21%;box-shadow:inset 0 2px 2px #126a6866}
+img{display:block;width:100%;pointer-events:none;border-radius:20%}
+#board button.mark{outline:2px dashed #ffe75f;outline-offset:-2px}
+#board button.over{background:#ffec82}#tray{display:flex;gap:10px;margin-top:18px}
+#tray button{width:33.33%;height:clamp(65px,10vh,94px);background:#fffaf0;border-radius:18px;border:3px solid white;box-shadow:0 4px 8px #17486326;display:grid;align-content:center;justify-content:center;touch-action:none}
+#tray button.active{border-color:#ffa420}#tray img{width:min(6.5vw,3vh,30px)}
+#tray button:disabled{opacity:.4}
+#reset,#lang{background:white;border-radius:24px;padding:9px 13px;font-size:14px}
+#status{min-height:2em;font-size:15px;margin:15px 0 0;text-align:center}
+#more{padding:12px 20px;border-radius:24px;background:#087a75;color:white;margin:auto}
+#more:not([hidden]){display:block}
+@media(max-aspect-ratio:1/1){main{display:block}aside{height:26svh;background-position:50% 47%;padding:12px 18px}article{padding:17px 0}section{width:min(92%,460px)}h1{font-size:30px}p{font-size:14px;margin:5px 0 12px}footer{margin-top:10px}}
+</style>
+<main>
+<aside><button id="lang" type="button">English</button></aside>
+<article><section>
+<header><div><small id="mode"></small><h1 id="title"></h1></div><button id="reset"></button></header>
+<p id="hint"></p>
+<div id="board"></div><div id="tray"></div><p id="status" role="status"></p>
+<button id="more" hidden></button>
+<footer><span id="coming"></span><a href="support.html" id="support"></a><a href="privacy.html" id="privacy"></a></footer>
+</section></article>
+</main>
+<script src="demo.js"></script>
+</html>
