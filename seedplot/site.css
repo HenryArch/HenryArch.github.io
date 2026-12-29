@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+:root{--ink:#183d2e;--dim:#436453;--rule:#1d513921;--green:#24744b}
+body{margin:0;background:radial-gradient(ellipse 58% 42rem at 83% 7%,#d3ead4,transparent),linear-gradient(#f5f8ee,#fffaed 56%,#f2f8ed);font:17px/1.55 ui-rounded,system-ui,"Avenir Next",sans-serif;color:var(--ink)}
+header,main,footer{width:min(1100px,90%);margin:auto}
+header,footer,.actions,.logo,.daily,.levels{display:flex;align-items:center}
+header{padding:26px 0;gap:32px;font-weight:650;font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #b3571f;outline-offset:5px}
+.logo{margin-right:auto;font-size:29px;gap:7px;letter-spacing:-1.4px;font-weight:800}
+.logo svg{width:38px;height:38px}
+details{position:relative}
+summary{cursor:pointer;border:1px solid #204a332c;border-radius:24px;padding:8px 15px}
+nav{position:absolute;right:0;top:calc(100% + 6px);display:grid;z-index:2;background:white;border-radius:18px;box-shadow:0 10px 40px #1a3f2930;padding:8px;min-width:148px}
+nav a{padding:7px 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:center;padding:52px 0 64px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.07;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(46px,5.65vw,78px);letter-spacing:-.043em;font-weight:800}
+h1:lang(zh),h1:lang(ja),h1:lang(ko){line-height:1.19;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:clamp(26px,3vw,39px);letter-spacing:-.035em}
+h3{font-size:22px;letter-spacing:-.02em}
+p{color:var(--dim);margin-top:13px}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:48ch;margin-top:22px}
+.actions,.levels,footer{flex-wrap:wrap;gap:12px}
+.actions{margin-top:28px}
+.actions a,.levels a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:50px;padding:12px 22px;font-weight:650;font-size:16px}
+.play,.play:hover{background:var(--ink);color:white}
+.play:hover{background:var(--green)}
+.install{border:1px solid #193d3055}
+small,figcaption{font-size:14px;color:var(--dim);display:block;margin-top:14px}
+figure{text-align:center;max-width:424px;width:100%;justify-self:center}
+figure a{display:block}
+.board{width:100%;aspect-ratio:1;display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);gap:1%;padding:2.7%;border-radius:6%;background:linear-gradient(140deg,#946747,#613e29);box-shadow:0 18px 34px #4a301927,inset 1px 2px #fffc}
+.board i{display:grid;place-items:center;background:#b08560;border-radius:18%;box-shadow:inset 0 2px 4px #4e2b1933}
+.board .clover,.clover{background:#acdaaa}
+.board .sunflower,.sunflower{background:#f8dea0}
+.board .vine,.vine{background:#a5d8ce}
+.board .mushroom,.mushroom{background:#d1bfeb}
+.board svg{width:80%;height:80%}
+figcaption{margin-top:19px;font-weight:700}
+.daily{justify-content:space-between;gap:4%;border-block:1px solid var(--rule);padding:42px 0}
+.daily>div:first-child{max-width:54%}
+.daily h2{font-size:30px}
+.levels{justify-content:flex-end}
+.levels a{background:#d4edd2;gap:9px;padding:10px 20px}
+.levels a:nth-child(2){background:#f9e2b1}
+.levels a:nth-child(3){background:#e7dcf3}
+#rules{padding:68px 0}
+#rules>p{max-width:70ch}
+.plants,.faq{display:grid;gap:28px;grid-template-columns:repeat(4,1fr);margin:36px 0}
+.plants div{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;margin-bottom:17px}
+.plants svg{width:48px;height:48px}
+.faq{grid-template-columns:repeat(2,1fr);border-top:1px solid var(--rule);padding-top:38px}
+.faq h3{line-height:1.24}
+footer{padding:25px 0 42px;border-top:1px solid var(--rule);font-size:14px}
+footer b{margin-right:auto}
+@media(max-width:860px){
+ .hero{padding:20px 0 38px}
+ header{gap:15px}
+ .daily{display:block;padding:28px 0}
+ .daily>div:first-child{max-width:100%}
+ .levels{justify-content:flex-start;margin-top:22px}
+ .plants{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ header{padding:18px 0}
+ .guide{display:none}
+ .logo{font-size:25px}
+ .hero{grid-template-columns:1fr;gap:28px}
+ h1{font-size:clamp(39px,10.5vw,56px)}
+ .hero p{font-size:17px;margin-top:14px}
+ .actions{margin-top:20px;gap:8px}
+ .actions a{flex:auto}
+ .actions a,.levels a{padding:11px 11px;font-size:15px;min-height:46px}
+ .levels{gap:7px}
+ .levels a{flex:auto;padding-inline:10px}
+ figure{max-width:345px}
+ small{font-size:13px;margin-top:10px}
+ #rules{padding:42px 0}
+ .plants{gap:24px 14px}
+ .plants h3{font-size:19px}
+ .plants p{font-size:15px}
+ .faq{grid-template-columns:1fr}
+}

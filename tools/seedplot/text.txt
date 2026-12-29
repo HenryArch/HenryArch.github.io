@@ -1,0 +1,108 @@
+en|English
+Seedplot – Daily Garden Logic Puzzle Online & on iPhone
+A daily logic puzzle in bloom
+Can you grow this garden in five tries? Place your seeds, predict where they’ll spread, and match the pattern. Play free in your browser or on iPhone.
+Play today’s puzzle|Get the iPhone game|How to play|Choose a difficulty
+Try this example · Garden #58 · Easy|A six-by-six garden with clover at the top, mushrooms around stones and vines along the bottom.
+Three new gardens every day. Everyone gets the same puzzles. On Hard, the plan shows only the outline. Can you work out which plant goes where?
+Drag a seed onto the grid or tap a seed and then a square. Place every seed before tapping Grow. All the plants spread one step at a time, together.
+Spreads two steps up, down, left and right.|Reaches three squares to either side.|Grows straight up for four squares.|Spreads up to three steps, even diagonally. Each new square must share an edge with a stone.
+Why does the soil crack?|When two plants reach an empty square on the same turn, neither takes it. To make a crack, try placing two clover seeds with one empty square between them.
+Can I play yesterday’s puzzle?|Open Past Gardens on iPhone and choose a date and difficulty. Each garden has its own five tries. There’s no timer.
+Game support|Privacy|Free to play · Optional in-app purchases
+zh-Hant|繁體中文
+Seedplot 每日花園謎題｜線上玩邏輯解謎遊戲與 iPhone 版
+每天一座花園，考考你的推理
+五次機會，你能種出圖中的花園嗎？選好種子的位置，推算植物會往哪裡長。在瀏覽器或 iPhone 上免費玩。
+挑戰今日花園|下載 iPhone 版|遊戲玩法|選擇難度
+試玩範例 · 花園 #58 · 簡單|六乘六的花園，上方是三葉草，石頭旁有蘑菇，下方是藤蔓。
+每天三道新題，所有玩家拿到相同的花園。困難模式只顯示輪廓，試著推理每一格裡的植物。
+把種子拖進格子，或先點種子再點格子。種完後按「生長」，所有植物會同時一步步蔓延。
+向上、下、左、右各蔓延兩步。|向左、右各延伸三格。|筆直向上生長四格。|可往八個方向蔓延三步，新長出的每一格都必須和石頭共用一條邊。
+為什麼土壤會裂開？|兩株植物在同一步抵達同一個空格，這一格就會裂開。試著在兩顆三葉草種子中間留一個空格，觀察它們相遇的地方。
+昨天的花園還能玩嗎？|在 iPhone 版的往期花園選取日期和難度即可。每座花園各有五次機會，沒有時間限制。
+遊戲支援|隱私權|免費遊玩 · 可選購 App 內商品
+zh-Hans|简体中文
+Seedplot 每日花园谜题｜在线玩逻辑解谜游戏与 iPhone 版
+每天一座花园，考考你的推理
+五次机会，能种出图中的花园吗？摆好种子，推算植物会往哪里长。在浏览器或 iPhone 上免费玩。
+挑战今日花园|下载 iPhone 版|游戏玩法|选择难度
+试玩示例 · 花园 #58 · 简单|六乘六的花园，上方是三叶草，石头旁有蘑菇，下方是藤蔓。
+每天三道新题，所有玩家拿到相同的花园。困难模式只显示轮廓，试着推理每一格里的植物。
+把种子拖进格子，或先点种子再点格子。全部种好后点“生长”，所有植物会同时一步步蔓延。
+向上下左右各蔓延两步。|向左右各延伸三格。|笔直向上生长四格。|可向八个方向蔓延三步，新长出的每一格都必须和石头共用一条边。
+为什么土壤会裂开？|两株植物在同一步到达同一个空格，这一格就会裂开。试着在两颗三叶草种子中间留一个空格，看看它们在哪里相遇。
+昨天的花园还能玩吗？|在 iPhone 版的往期花园选择日期和难度。每座花园各有五次机会，没有时间限制。
+游戏支持|隐私政策|免费游玩 · 可选购 App 内商品
+ja|日本語
+Seedplot 毎日のガーデンパズル｜ブラウザとiPhoneで遊べる論理パズル
+毎日ひらめく、庭の論理パズル
+5回以内にお手本と同じ庭を作れますか？植物の広がり方を予想して種をまきましょう。ブラウザとiPhoneで無料で遊べます。
+今日の庭で遊ぶ|iPhone版を入手|遊び方|難易度を選ぶ
+プレイ例 · 庭 #58 · やさしい|上にクローバー、石の周りにきのこ、下につるがある6×6の庭。
+毎日3問、みんなに同じ庭が届きます。「むずかしい」で見えるのは輪郭だけ。どこに何が育つか推理しましょう。
+種をマスにドラッグするか、種とマスを順にタップします。全部まいて「育てる」を押すと、植物が一斉に一歩ずつ広がります。
+上下左右に2マスずつ広がります。|左右に3マスずつ伸びます。|真上に4マス伸びます。|斜めを含む8方向に最大3歩。新しく生えるのは石と辺を接するマスだけです。
+土が割れるのはなぜ？|2株が同じ空きマスに同時に届くと、土が割れます。クローバーの種を1マス空けて横に並べ、真ん中のマスに注目してみましょう。
+昨日の問題も遊べますか？|iPhone版の過去の庭から日付と難易度を選べます。各問題に5回挑戦でき、時間制限はありません。
+サポート|プライバシー|基本プレイ無料 · アプリ内課金あり
+ko|한국어
+Seedplot 매일 정원 퍼즐 – 웹과 iPhone에서 즐기는 논리 게임
+매일 새로 피는 정원 논리 퍼즐
+다섯 번 안에 그림과 똑같은 정원을 만들 수 있을까요? 식물이 어디까지 자랄지 생각하며 씨앗을 놓아 보세요. 브라우저와 iPhone에서 무료로 즐길 수 있어요.
+오늘의 퍼즐 풀기|iPhone 앱 받기|게임 방법|난이도 선택
+예시 · 정원 #58 · 쉬움|위에는 클로버, 돌 주변에는 버섯, 아래에는 덩굴이 있는 6×6 정원.
+매일 모두에게 같은 퍼즐 세 개가 주어져요. 어려움에서는 윤곽만 보고 어떤 식물이 어디에서 자랄지 추리해 보세요.
+씨앗을 끌어 놓거나 씨앗과 칸을 차례로 누르세요. 씨앗을 모두 놓고 ‘키우기’를 누르면 모든 식물이 동시에 한 칸씩 자라요.
+상하좌우로 두 칸씩 퍼져요.|좌우로 세 칸씩 뻗어요.|위로 곧장 네 칸 자라요.|대각선을 포함해 최대 세 걸음 퍼져요. 새로 자라는 칸은 돌과 한 변을 맞대야 해요.
+흙은 왜 갈라지나요?|두 식물이 같은 빈칸에 동시에 도착하면 흙이 갈라져요. 클로버 씨앗 두 개 사이에 한 칸을 비우고 가운데를 지켜보세요.
+어제 퍼즐도 풀 수 있나요?|iPhone 앱에서 지난 정원의 날짜와 난이도를 선택하세요. 정원마다 기회가 다섯 번씩 있고 시간 제한은 없어요.
+게임 지원|개인정보 처리방침|무료 플레이 · 선택적 앱 내 구입
+es|Español
+Seedplot – Puzle diario de lógica y jardín para web y iPhone
+Un puzle de lógica que florece cada día
+¿Puedes recrear el jardín en cinco intentos? Coloca las semillas y deduce hasta dónde crecerá cada planta. Juega gratis en el navegador o en el iPhone.
+Jugar al puzle de hoy|Descargar para iPhone|Cómo jugar|Elige la dificultad
+Ejemplo · Jardín n.º 58 · Fácil|Jardín de 6 × 6 con tréboles arriba, setas junto a las piedras y enredaderas abajo.
+Cada día hay tres jardines nuevos, los mismos para todos. En el nivel difícil solo se ve el contorno. ¿Qué planta ocupará cada casilla?
+Arrastra una semilla a una casilla o toca primero la semilla y luego la casilla. Cuando estén todas, pulsa «Crecer». Todas avanzan a la vez, paso a paso.
+Avanza dos pasos hacia arriba, abajo, izquierda y derecha.|Se extiende tres casillas a cada lado.|Crece cuatro casillas hacia arriba.|Avanza hasta tres pasos, incluso en diagonal. Cada casilla nueva debe compartir un lado con una piedra.
+¿Por qué se agrieta la tierra?|Si dos plantas llegan a una casilla vacía a la vez, la tierra se agrieta. Prueba a dejar una casilla libre entre dos semillas de trébol y observa el centro.
+¿Puedo jugar al puzle de ayer?|En el iPhone, elige una fecha y un nivel en los jardines anteriores. Tienes cinco intentos por jardín, sin límite de tiempo.
+Ayuda|Privacidad|Juego gratuito · Compras opcionales en la app
+fr|Français
+Seedplot – Jeu de logique quotidien en ligne et sur iPhone
+Un jeu de logique qui fleurit chaque jour
+Cinq essais pour reproduire le jardin. Où planter les graines pour que chaque plante pousse au bon endroit ? Jouez gratuitement sur le Web ou sur iPhone.
+Jouer au défi du jour|Télécharger sur iPhone|Comment jouer|Choisir la difficulté
+Exemple · Jardin n° 58 · Facile|Jardin de 6 × 6 avec du trèfle en haut, des champignons près des pierres et des lianes en bas.
+Chaque jour, trois nouveaux jardins identiques pour tous. En mode difficile, seul le contour est visible. À vous de déduire où pousse chaque plante.
+Faites glisser une graine sur une case ou touchez la graine puis la case. Une fois toutes les graines placées, touchez « Pousser ». Les plantes avancent ensemble, pas à pas.
+Avance de deux cases vers le haut, le bas, la gauche et la droite.|S’étend de trois cases de chaque côté.|Pousse tout droit vers le haut sur quatre cases.|Avance de trois pas au maximum, même en diagonale. Chaque nouvelle case doit avoir un côté commun avec une pierre.
+Pourquoi la terre se fissure-t-elle ?|Si deux plantes arrivent sur une case vide au même moment, la terre se fissure. Laissez une case entre deux graines de trèfle et observez le milieu.
+Puis-je rejouer au défi d’hier ?|Sur iPhone, choisissez une date et une difficulté dans les jardins précédents. Vous avez cinq essais par jardin, sans chronomètre.
+Assistance|Confidentialité|Jeu gratuit · Achats intégrés facultatifs
+de|Deutsch
+Seedplot – Tägliches Logikrätsel im Browser und auf dem iPhone
+Jeden Tag ein neues Gartenrätsel
+Schaffst du es in fünf Versuchen, den Garten nachzubilden? Setze die Samen und überlege, wohin die Pflanzen wachsen. Spiele kostenlos im Browser oder auf dem iPhone.
+Heutiges Rätsel spielen|Für iPhone laden|Spielanleitung|Schwierigkeit wählen
+Beispiel · Garten Nr. 58 · Leicht|Ein 6 × 6 großer Garten mit Klee oben, Pilzen neben Steinen und Ranken unten.
+Jeden Tag gibt es für alle dieselben drei neuen Gärten. Auf der Stufe „Schwer“ siehst du nur den Umriss. Welche Pflanze gehört wohin?
+Ziehe einen Samen auf ein Feld oder tippe erst auf den Samen und dann auf das Feld. Sind alle Samen gesetzt, tippe auf „Wachsen“. Die Pflanzen wachsen gleichzeitig, Schritt für Schritt.
+Wächst je zwei Schritte nach oben, unten, links und rechts.|Breitet sich drei Felder nach links und rechts aus.|Wächst vier Felder gerade nach oben.|Wächst bis zu drei Schritte, auch diagonal. Jedes neue Feld muss eine Kante mit einem Stein teilen.
+Warum reißt die Erde auf?|Erreichen zwei Pflanzen gleichzeitig dasselbe freie Feld, reißt die Erde auf. Lass zwischen zwei Kleesamen ein Feld frei und beobachte die Mitte.
+Kann ich das gestrige Rätsel spielen?|Wähle auf dem iPhone bei den früheren Gärten ein Datum und eine Stufe aus. Du hast fünf Versuche pro Garten und kein Zeitlimit.
+Hilfe|Datenschutz|Kostenlos spielbar · Optionale In-App-Käufe
+pt-BR|Português
+Seedplot – Jogo diário de lógica no navegador e no iPhone
+Um desafio de lógica que floresce todo dia
+Você consegue recriar o jardim em cinco tentativas? Posicione as sementes e preveja até onde cada planta vai crescer. Jogue grátis no navegador ou no iPhone.
+Jogar o desafio de hoje|Baixar para iPhone|Como jogar|Escolha a dificuldade
+Exemplo · Jardim nº 58 · Fácil|Jardim de 6 × 6 com trevos no alto, cogumelos ao lado das pedras e trepadeiras na parte de baixo.
+Todos recebem os mesmos três jardins novos por dia. No nível difícil, só aparece o contorno. Consegue descobrir qual planta ocupa cada espaço?
+Arraste uma semente até uma casa ou toque na semente e depois na casa. Quando terminar, toque em “Crescer”. Todas as plantas avançam juntas, passo a passo.
+Avança dois passos para cima, para baixo, para a esquerda e para a direita.|Alcança três casas para cada lado.|Cresce quatro casas em linha reta para cima.|Avança até três passos, inclusive na diagonal. Cada nova casa precisa ter um lado em comum com uma pedra.
+Por que a terra racha?|Quando duas plantas chegam à mesma casa vazia ao mesmo tempo, a terra racha. Deixe uma casa livre entre duas sementes de trevo e observe o centro.
+Posso jogar o desafio de ontem?|No iPhone, escolha a data e a dificuldade nos jardins anteriores. Cada jardim tem cinco tentativas, sem limite de tempo.
+Suporte|Privacidade|Grátis para jogar · Compras opcionais no app

@@ -1,17 +1,59 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seedplot · Daily Garden Puzzle</title>
-<meta name="description" content="A quiet daily logic puzzle for iPhone. Plant seeds to match the garden plan in five tries.">
-<style>
-body{margin:0;background:radial-gradient(circle at 80% 15%,#d1ecd8,transparent 55%),#faf8eb;color:#183f32;font:17px/1.6 system-ui}main{margin:auto;max-width:900px;min-height:85vh;padding:6vh 6vw;display:grid;align-items:center;grid-template-columns:1fr 0.82fr;gap:6vw}h1{font-size:clamp(54px,8vw,88px);letter-spacing:-.065em;line-height:1;margin:12px 0 26px}h2{font-size:24px;line-height:1.3}small{letter-spacing:.14em;font-weight:700}p{color:#45614f}a{color:inherit}nav{font-size:14px;display:flex;gap:22px;margin-top:30px}.cta{display:inline-block;border-radius:60px;background:#183f32;color:white;padding:13px 25px;font-weight:650;text-decoration:none}img{border-radius:24px;width:100%;box-shadow:0 15px 55px #28533220}@media(max-width:650px){main{grid-template-columns:1fr}img{max-width:360px;margin:auto}}
-</style>
-<main><section><small>DAILY GARDEN PUZZLE</small><h1>Seedplot</h1>
-<h2>Where would you plant the first seed?</h2>
-<p>Choose a spot for each seed and tap Grow. Vines stretch sideways, clover spreads in four directions, and plants that meet at the same time leave cracked soil.</p>
-<p>Match the garden plan in five tries. Three new puzzles arrive every day, and past gardens stay open. No timer, no sign-in.</p>
-<a class="cta" href="https://apps.apple.com/app/id6845972128">Play on iPhone</a>
-<nav><a href="support.html">Game support</a><a href="privacy.html">Privacy policy</a></nav></section>
-<img src="garden.png" alt="Garden 32, a six-by-six logic puzzle with vines, clover and stones."></main>
+<title>Seedplot – Daily Garden Logic Puzzle Online &amp; on iPhone</title>
+<meta name="description" content="Can you grow this garden in five tries? Place your seeds, predict where they’ll spread, and match the pattern. Play free in your browser or on iPhone.">
+<link rel="canonical" href="https://henryarch.github.io/seedplot/">
+<link rel="alternate" hreflang="en" href="https://henryarch.github.io/seedplot/">
+<link rel="alternate" hreflang="zh-Hant" href="https://henryarch.github.io/seedplot/zh-hant/">
+<link rel="alternate" hreflang="zh-Hans" href="https://henryarch.github.io/seedplot/zh-hans/">
+<link rel="alternate" hreflang="ja" href="https://henryarch.github.io/seedplot/ja/">
+<link rel="alternate" hreflang="ko" href="https://henryarch.github.io/seedplot/ko/">
+<link rel="alternate" hreflang="es" href="https://henryarch.github.io/seedplot/es/">
+<link rel="alternate" hreflang="fr" href="https://henryarch.github.io/seedplot/fr/">
+<link rel="alternate" hreflang="de" href="https://henryarch.github.io/seedplot/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://henryarch.github.io/seedplot/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://henryarch.github.io/seedplot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seedplot – Daily Garden Logic Puzzle Online &amp; on iPhone">
+<meta property="og:description" content="Can you grow this garden in five tries? Place your seeds, predict where they’ll spread, and match the pattern. Play free in your browser or on iPhone.">
+<meta property="og:url" content="https://henryarch.github.io/seedplot/">
+<meta property="og:image" content="https://henryarch.github.io/seedplot/challenge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f8eb">
+<link rel="icon" href="/seedplot/icon.png">
+<link rel="stylesheet" href="/seedplot/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Seedplot", "url": "https://henryarch.github.io/seedplot/", "inLanguage": "en", "description": "Can you grow this garden in five tries? Place your seeds, predict where they’ll spread, and match the pattern. Play free in your browser or on iPhone.", "image": "https://henryarch.github.io/seedplot/challenge.png", "genre": "Logic puzzle", "gamePlatform": ["iPhone", "Web browser"], "applicationCategory": "GameApplication", "installUrl": "https://apps.apple.com/app/id6845972128", "isAccessibleForFree": true}</script>
+<script defer src="/seedplot/today.js"></script>
+</head>
+<body>
+<header>
+ <a class="logo" href="https://henryarch.github.io/seedplot/"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg>Seedplot</a>
+ <a class="guide" href="#rules">How to play</a>
+ <details><summary>English</summary><nav><a lang="en" hreflang="en" href="/seedplot/">English</a><a lang="zh-Hant" hreflang="zh-Hant" href="/seedplot/zh-hant/">繁體中文</a><a lang="zh-Hans" hreflang="zh-Hans" href="/seedplot/zh-hans/">简体中文</a><a lang="ja" hreflang="ja" href="/seedplot/ja/">日本語</a><a lang="ko" hreflang="ko" href="/seedplot/ko/">한국어</a><a lang="es" hreflang="es" href="/seedplot/es/">Español</a><a lang="fr" hreflang="fr" href="/seedplot/fr/">Français</a><a lang="de" hreflang="de" href="/seedplot/de/">Deutsch</a><a lang="pt-BR" hreflang="pt-BR" href="/seedplot/pt-br/">Português</a></nav></details>
+</header>
+<main>
+ <section class="hero">
+  <div><h1>A daily logic puzzle in bloom</h1><p>Can you grow this garden in five tries? Place your seeds, predict where they’ll spread, and match the pattern. Play free in your browser or on iPhone.</p>
+  <div class="actions"><a class="play" data-tier="easy" href="https://seedplot-game.web.app/c/2026-12-28-easy?via=web">Play today’s puzzle →</a><a class="install" href="https://apps.apple.com/app/id6845972128?pt=128729554&amp;mt=8&amp;ct=seedplot_site_en">Get the iPhone game ↗</a></div>
+  <small>Free to play · Optional in-app purchases</small></div>
+  <figure><a aria-label="Try this example · Garden #58 · Easy" href="https://seedplot-game.web.app/c/2026-12-28-easy?via=web"><div class="board" role="img" aria-label="A six-by-six garden with clover at the top, mushrooms around stones and vines along the bottom."><i></i><i></i><i></i><i class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></i><i class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></i><i class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i></i><i></i><i></i><i class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></i><i class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></i><i class="rock"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#rock"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i></i><i></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="rock"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#rock"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="rock"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#rock"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="vine"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#vine"/></svg></i><i class="vine"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#vine"/></svg></i><i class="vine"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#vine"/></svg></i><i class="vine"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#vine"/></svg></i><i class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></i><i class="rock"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#rock"/></svg></i></div></a>
+  <figcaption>Try this example · Garden #58 · Easy</figcaption></figure>
+ </section>
+ <section class="daily">
+  <div><h2>Choose a difficulty</h2><p>Three new gardens every day. Everyone gets the same puzzles. On Hard, the plan shows only the outline. Can you work out which plant goes where?</p></div><div class="levels"><a data-tier="easy" href="https://seedplot-game.web.app/c/2026-12-28-easy?via=web">Easy <span>↗</span></a><a data-tier="medium" href="https://seedplot-game.web.app/c/2026-12-28-medium?via=web">Medium <span>↗</span></a><a data-tier="hard" href="https://seedplot-game.web.app/c/2026-12-28-hard?via=web">Hard <span>↗</span></a></div>
+ </section>
+ <section id="rules">
+  <h2>How to play</h2><p>Drag a seed onto the grid or tap a seed and then a square. Place every seed before tapping Grow. All the plants spread one step at a time, together.</p>
+  <div class="plants"><article><div class="clover"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#clover"/></svg></div><h3>Clover</h3><p>Spreads two steps up, down, left and right.</p></article><article><div class="vine"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#vine"/></svg></div><h3>Vine</h3><p>Reaches three squares to either side.</p></article><article><div class="sunflower"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#sunflower"/></svg></div><h3>Sunflower</h3><p>Grows straight up for four squares.</p></article><article><div class="mushroom"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="/seedplot/plants.svg#mushroom"/></svg></div><h3>Mushroom</h3><p>Spreads up to three steps, even diagonally. Each new square must share an edge with a stone.</p></article></div>
+  <div class="faq"><article><h3>Why does the soil crack?</h3><p>When two plants reach an empty square on the same turn, neither takes it. To make a crack, try placing two clover seeds with one empty square between them.</p></article><article><h3>Can I play yesterday’s puzzle?</h3><p>Open Past Gardens on iPhone and choose a date and difficulty. Each garden has its own five tries. There’s no timer.</p></article></div>
+  <div class="actions"><a class="play" data-tier="easy" href="https://seedplot-game.web.app/c/2026-12-28-easy?via=web">Play today’s puzzle →</a><a class="install" href="https://apps.apple.com/app/id6845972128?pt=128729554&amp;mt=8&amp;ct=seedplot_site_en">Get the iPhone game ↗</a></div>
+ </section>
+</main>
+<footer><b>Seedplot</b><a href="/seedplot/support.html">Game support</a><a href="/seedplot/privacy.html">Privacy</a></footer>
+</body>
 </html>

@@ -1,0 +1,92 @@
+{
+  "de": [
+    "Leicht",
+    "Mittel",
+    "Schwer",
+    "Klee",
+    "Ranke",
+    "Sonnenblume",
+    "Pilz",
+    "Wachsen"
+  ],
+  "fr": [
+    "Facile",
+    "Moyen",
+    "Difficile",
+    "Trèfle",
+    "Liane",
+    "Tournesol",
+    "Champignon",
+    "Pousser"
+  ],
+  "es": [
+    "Fácil",
+    "Medio",
+    "Difícil",
+    "Trébol",
+    "Enredadera",
+    "Girasol",
+    "Seta",
+    "Crecer"
+  ],
+  "ja": [
+    "やさしい",
+    "ふつう",
+    "むずかしい",
+    "クローバー",
+    "つる",
+    "ひまわり",
+    "きのこ",
+    "育てる"
+  ],
+  "ko": [
+    "쉬움",
+    "보통",
+    "어려움",
+    "클로버",
+    "덩굴",
+    "해바라기",
+    "버섯",
+    "키우기"
+  ],
+  "pt-BR": [
+    "Fácil",
+    "Médio",
+    "Difícil",
+    "Trevo",
+    "Trepadeira",
+    "Girassol",
+    "Cogumelo",
+    "Crescer"
+  ],
+  "zh-Hant": [
+    "簡單",
+    "中等",
+    "困難",
+    "三葉草",
+    "藤蔓",
+    "向日葵",
+    "蘑菇",
+    "生長"
+  ],
+  "zh-Hans": [
+    "简单",
+    "中等",
+    "困难",
+    "三叶草",
+    "藤蔓",
+    "向日葵",
+    "蘑菇",
+    "生长"
+  ],
+  "en": [
+    "Easy",
+    "Medium",
+    "Hard",
+    "Clover",
+    "Vine",
+    "Sunflower",
+    "Mushroom",
+    "Grow"
+  ]
+}
