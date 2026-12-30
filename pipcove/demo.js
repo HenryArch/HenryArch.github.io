@@ -94,6 +94,7 @@ function controls(){
   el('tip').textContent=tr(hammer?'Tap a fruit to break it':tip);
   el('gallery').textContent=tr('Preview ↓');
   el('support').textContent=tr('How to play');el('privacy').textContent=tr('Privacy');
+  el('support').href='support.html#'+lang;el('privacy').href='privacy.html#'+lang;
   el('back').textContent=tr('Back to game ↑');
 }
 function mark(){
