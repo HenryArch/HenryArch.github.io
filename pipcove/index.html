@@ -1,53 +1,39 @@
 <!doctype html>
 <html lang="zh-Hans">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>果团小岛 · Pip Cove | 在线试玩</title>
-<meta name="description" content="把热带水果方块放进八乘八棋盘，填满行列就能收获水果。在线试玩果团小岛第一关。">
-<link rel="icon" href="icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#e4f9f4;color:#104959;font:600 16px -apple-system,BlinkMacSystemFont,sans-serif}
-main{display:grid;grid-template-columns:50% 50%;min-height:100svh}
-aside{background:url(island.webp) center 47%/cover;display:flex;align-items:flex-start;padding:clamp(45px,8vh,100px) 4vw}
-article{display:flex;align-items:center;justify-content:center;padding:32px 0;background:linear-gradient(165deg,#fffceb,#e2fff6 50%,#92e4ee)}
-section{width:min(82%,450px,55vh)}h1{margin:5px 0 0;font-size:clamp(32px,3vw,60px);font-weight:950;letter-spacing:-.04em}small{color:#007f7c;font-size:14px;font-weight:800}p{line-height:1.55;margin:10px 0 18px}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:#0c5368;text-underline-offset:4px}footer{font-size:13px;margin-top:26px}
-button{border:0;font:inherit;cursor:pointer;color:inherit;padding:0}button:focus-visible{outline:3px solid #ff9020}
-#board{background:linear-gradient(#87e5bc,#37c4ad);border:3px solid white;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:9px;border-radius:6%;box-shadow:0 5px #107b73,0 10px 19px #11697525}
-#board button{position:relative;background:#209c90;aspect-ratio:1;border-radius:21%;box-shadow:inset 0 2px 2px #126a6866}
-img{display:block;width:100%;pointer-events:none;border-radius:20%}
-#board button.mark{outline:2px dashed #ffe75f;outline-offset:-2px}
-#board button.over{background:#ffec82}#tray{display:flex;gap:10px;margin-top:18px}
-#tray button{width:33.33%;height:clamp(65px,10vh,94px);background:#fffaf0;border-radius:18px;border:3px solid white;box-shadow:0 4px 8px #17486326;display:grid;align-content:center;justify-content:center;touch-action:none}
-#tray button.active{border-color:#ffa420}#tray img{width:min(6.5vw,3vh,30px)}
-#tray button:disabled{opacity:.4}
-#reset,#lang{background:white;border-radius:24px;padding:9px 13px;font-size:14px}
-#status{min-height:2em;font-size:15px;margin:15px 0 0;text-align:center}
-#more{padding:12px 20px;border-radius:24px;background:#087a75;color:white;margin:auto}
-#more:not([hidden]){display:block}
-@media(max-aspect-ratio:1/1){main{display:block}aside{height:26svh;background-position:50% 47%;padding:12px 18px}article{padding:17px 0}section{width:min(92%,460px)}h1{font-size:30px}p{font-size:14px;margin:5px 0 12px}footer{margin-top:10px}}
-#peek{max-width:1150px;margin:auto;padding:50px 5% 70px}
-#peek h2{font-size:clamp(24px,3vw,40px);margin:0}
-#peek div{margin:30px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-#peek img{border-radius:9% / 4.2%;box-shadow:0 8px 22px #0c616633}
-@media(max-width:700px){#peek div{grid-template-columns:1fr 1fr;gap:12px}}
-</style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="果团小岛 · 滑动交换水果，控制四向潮汐，用连消戳破泡泡，把珍珠送到岸边。">
+<title>果团小岛 · Pip Cove</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="tide.css">
+</head>
+<body>
 <main>
-<aside><button id="lang" type="button">English</button></aside>
-<article><section>
-<header><div><small id="mode"></small><h1 id="title"></h1></div><button id="reset"></button></header>
-<p id="hint"></p>
-<div id="board"></div><div id="tray"></div><p id="status" role="status"></p>
-<button id="more" hidden></button>
-<footer><a href="#peek" id="coming"></a><a href="support.html" id="support"></a><a href="privacy.html" id="privacy"></a></footer>
-</section></article>
-</main>
-<div id="peek"><h2 id="screens"></h2><p id="details"></p>
-<div>
-<img src="home.webp" loading="lazy" alt="首页 · Home">
-<img src="board.webp" loading="lazy" alt="第一关 · First level">
-<img src="result.webp" loading="lazy" alt="丰收 · Harvest">
-<img src="album.webp" loading="lazy" alt="水果图鉴 · Album">
+<aside>
+<div class="brand"><h1 id="brand">果团小岛</h1><span id="tag">PIP COVE</span></div>
+<div class="islands">
+<div id="journey"></div>
+<nav id="nav"></nav>
 </div>
-<a href="#board" id="back"></a></div>
-<script src="demo.js"></script>
-</html>
+</aside>
+<article>
+<section>
+<header><button id="sound"></button><button id="lang"></button><button id="reset"></button></header>
+<div class="heading"><h2 id="level"></h2><b id="points"></b></div>
+<div class="hud"><label id="goal"></label><div id="track"><i></i></div><b id="step"></b></div>
+<div class="case">
+<div id="board"></div><div id="fx"></div>
+<div id="finish" hidden><div><big id="stars"></big><h2 id="message"></h2><p id="gift"></p><button class="candy" id="next"></button><button id="again"></button></div></div>
+</div>
+<div class="actions"><button class="candy" id="turn"><span></span><strong id="direction">↓</strong></button><button id="hint"></button><button id="hammer"></button><button id="shuffle"></button></div>
+<p role="status" id="tip"></p>
+<footer><a id="gallery" href="#preview"></a><a id="support" href="support.html"></a><a id="privacy" href="privacy.html"></a></footer>
+</section>
+</article>
+</main>
+<section id="preview"><h2 id="title"></h2><p id="intro"></p><div>
+<img src="home.webp" alt="Home" loading="lazy"><img src="board.webp" alt="Citrus Bay" loading="lazy">
+<img src="pearls.webp" alt="Pearl Inlet" loading="lazy"><img src="victory.webp" alt="Beacon" loading="lazy">
+</div><a href="#level" id="back"></a></section>
+<script src="Tide.js"></script><script src="demo.js"></script>
+</body></html>
