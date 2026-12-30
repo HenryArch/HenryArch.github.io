@@ -108,7 +108,7 @@ const Tide = (() => {
     fill(s);
     return s;
   }
-  function turn(input,cmd,a=-1,b=-1){
+  function turn(input,cmd,a=-1,b=-1,preview=false){
     if(input.won||(input.stuck&&cmd!=="extra"))return null;
     const s={...input,free:input.free.slice(),bubbles:input.bubbles.slice(),board:input.board.slice()};
     const spec=stages[s.level],events=[],fruit=[];
@@ -218,7 +218,9 @@ const Tide = (() => {
       }
       s.score+=removed.length*10*chain+saved.size*40;
       s.chain=Math.max(s.chain,chain);
-      emit("pop",{removed,rays});flow();
+      emit("pop",{removed,rays});
+      if(preview)return; // Only visible information. Never draw a new fruit for the coach.
+      flow();
       if(spec.pearls.length){
         // From chapter one’s second pearl puzzle the current nudges pearls one
         // extra square per swap, even when that lane had no empty space.
@@ -241,6 +243,7 @@ const Tide = (() => {
       }
     }
     burst(runs(board),true);
+    if(preview)return events[events.length-1];
     for(let i=0;i<32;i++){
       const groups=runs(board);
       if(!groups.length)break;
@@ -250,10 +253,44 @@ const Tide = (() => {
     if(!hammer){s.dir=(s.dir+1)%4;emit('tide')}
     return finish();
   }
-  return {create,turn,choices,runs,hint,legal,stages};
+  // Estimate the first clear and pearl travel separately. The same swap can be
+  // useful on one tide and pointless on another. Do not predict random cascades.
+  function coach(s){
+    if(s.won||s.stuck)return {pair:[],turns:0};
+    const spec=stages[s.level],fallback={pair:s.hint,turns:0};
+    if(!['bubble','pick','pearl','mix'].includes(spec.goal))return fallback;
+    if(s.level<=3&&!s.moves)return fallback;
+    const pearls=s.board.includes(9);
+    let best=fallback,high=-Infinity;
+    for(const [a,b] of choices(s.board)){
+      const hit=turn(s,'swap',a,b,true);
+      let score=(hit.progress-s.progress)*60+Math.min(16,hit.removed.length);
+      const created=hit.board.filter((v,i)=>v>=10&&v!==s.board[i]).length;
+      score+=created*7;
+      if(a===s.hint[0]&&b===s.hint[1])score+=0.1;
+      for(let k=0;k<(pearls?4:1);k++){
+        let value=score-k*0.45;
+        if(pearls)for(const line of lanes[(s.dir+k)%4]){
+          let gaps=0;
+          for(const [n,i] of line.entries()){
+            if(hit.board[i]===null){gaps++;continue}
+            if(hit.board[i]!==9)continue;
+            const drift=spec.drift&&s.moves+1>=(spec.driftFrom||1)?1:0;
+            const remaining=Math.max(0,n-gaps-drift);
+            if(!remaining)value+=95;
+            else value+=gaps*10+(6-remaining)*1.5;
+          }
+        }
+        if(value>high){best={pair:[a,b],turns:k};high=value}
+      }
+    }
+    return best;
+  }
+  return {create,turn,choices,runs,hint,legal,stages,coach};
 })();
 function tideRequest(text){
   const p=JSON.parse(text);
+  if(p.cmd==='coach')return JSON.stringify(Tide.coach(p.state));
   return JSON.stringify(p.cmd==='create'?Tide.create(p.level,p.seed):Tide.turn(p.state,p.cmd,p.a,p.b));
 }
 if(typeof module!=='undefined')module.exports=Tide;

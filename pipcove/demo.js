@@ -1,6 +1,6 @@
 const el=id=>document.getElementById(id);
 let lang=document.documentElement.lang, sound=true, busy=false, selected=null, hammer=false, hint=true, pointer=null;
-let state,stepAngle=0;
+let state,stepAngle=0,advice=null;
 const built=new Set();
 const tr=(key,n='')=>(words[lang]?.[key]??key).replace('%d',String(n));
 const count=Campaign.length-1;
@@ -94,7 +94,8 @@ function controls(){
   else if(spec.goal==='mix'&&!state.board.includes(9))tip='Just the bubbles left!';
   if(spec.driftFrom)tip=state.moves+1>=spec.driftFrom?'Fast tide! Pearls drift one extra cell per move.':'Turn the tide. Clear a path to carry pearls off the board.';
   if(state.level===1&&!state.moves&&hint)tip='Swipe along the arrow to match three fruits';
-  el('tip').textContent=tr(hammer?'Tap a fruit to break it':tip);
+  if(hint&&advice)tip=advice.turns?'Turn tide ×%d, then swap the highlighted fruit.':'Tap a highlighted pair or swipe to swap.';
+  el('tip').textContent=tr(hammer?'Tap a fruit to break it':tip,advice?.turns);
   el('gallery').textContent=tr('Preview ↓');
   el('support').textContent=tr('How to play');el('privacy').textContent=tr('Privacy');
   el('support').href='support.html#'+lang;el('privacy').href='privacy.html#'+lang;
@@ -104,10 +105,10 @@ function mark(){
   board.querySelector('.guide')?.remove();
   cells.forEach((c,i)=>{
     c.classList.toggle('chosen',i===selected);
-    c.classList.toggle('mark',hint&&state.hint.includes(i));
+    c.classList.toggle('mark',hint&&(advice?.pair??state.hint).includes(i));
   });
   if(!hint||!state.hint.length)return;
-  const [a,b]=state.hint, dx=b%7-a%7,dy=Math.floor(b/7)-Math.floor(a/7);
+  const [a,b]=advice?.pair??state.hint, dx=b%7-a%7,dy=Math.floor(b/7)-Math.floor(a/7);
   const tag=document.createElement('b');tag.className='guide';tag.textContent=dx?'➜':'↓';
   tag.style.left=dx?'100%':'50%';tag.style.top=dy?'100%':'50%';tag.style.transform='translate(-50%,-50%)';
   tag.style.setProperty('--dx',dx*4+'px');tag.style.setProperty('--dy',dy*4+'px');cells[a].append(tag);
@@ -115,7 +116,7 @@ function mark(){
 function start(n){
   if(busy)return;
   state=Tide.create(n,n?undefined:Math.floor(Math.random()*4294967296));
-  selected=null;hint=n>0&&n<=3;hammer=false;stepAngle=state.dir;
+  advice=null;selected=null;hint=n>0&&n<=3;hammer=false;stepAngle=state.dir;
   finish.hidden=true;fx.replaceChildren();render(state);controls();mark();
 }
 function end(){
@@ -204,6 +205,8 @@ async function play(e){
 async function act(cmd,a=-1,b=-1){
   if(busy||(!finish.hidden&&cmd!=='extra'))return;
   const out=Tide.turn(state,cmd,a,b);
+  const keep=cmd==='rotate'&&hint&&advice?.turns>0;
+  if(keep)advice.turns--;else advice=null;
   busy=true;hint=false;hammer=false;selected=null;mark();controls();
   if(!out){
     cue('tap',.64);
@@ -218,6 +221,7 @@ async function act(cmd,a=-1,b=-1){
   state=out.round;
   for(const beat of out.events)await play(beat);
   busy=false;
+  if(keep){hint=true;mark()}
   if(state.won){built.add(state.level);cue('glint')}
   controls();render(state);
   if(state.won||state.stuck)end();
@@ -249,7 +253,7 @@ board.onpointerup=e=>{
 board.onclick=e=>{if(!e.detail&&e.target.matches('.cell'))choose(+e.target.dataset.i)};
 el('turn').onclick=()=>{cue('tide',1.15,.22);act('rotate')};
 el('shuffle').onclick=()=>act('shuffle');
-el('hint').onclick=()=>{hammer=false;selected=null;hint=!hint;controls();mark();cue('tap')};
+el('hint').onclick=()=>{hammer=false;selected=null;hint=!hint;advice=hint?Tide.coach(state):null;controls();mark();cue('tap')};
 el('hammer').onclick=()=>{hint=false;selected=null;hammer=!hammer;mark();controls()};
 el('next').onclick=()=>state.won?start(state.level===count?0:state.level+1):act('extra');
 el('again').onclick=el('reset').onclick=()=>start(state.level);
