@@ -58,6 +58,7 @@ function render(s){
   const goal=state.target,spec=Campaign[state.level];
   const label=spec.goal==='pick'?tr(tileNames[spec.fruit]):tr(goals[spec.goal]);
   el('goal').textContent=label+'  '+(goal?Math.min(s.progress,goal)+' / '+goal:s.progress);
+  if(spec.goal==='mix')el('goal').textContent=tr('Bubbles')+' '+s.bubbles.length+' · '+tr('Pearls')+' '+s.board.filter(v=>v===9).length;
   el('track').hidden=!goal;
   el('track').firstElementChild.style.width=(goal?Math.min(100,s.progress*100/goal):0)+'%';
   if(stepAngle%4!==s.dir)stepAngle+=(s.dir+4-stepAngle%4)%4;
@@ -89,6 +90,8 @@ function controls(){
   el('shuffle').textContent=tr('Mix');
   el('hammer').disabled=busy||!state.free[2];el('shuffle').disabled=busy||!state.free[0];
   let tip=tips[spec.goal]||'Tide turns each move. Match 4 for a wave, 5 for a rainbow.';
+  if(spec.goal==='mix'&&!state.bubbles.length)tip='Only pearls left. Turn the tide toward the edge.';
+  else if(spec.goal==='mix'&&!state.board.includes(9))tip='Just the bubbles left!';
   if(spec.driftFrom)tip=state.moves+1>=spec.driftFrom?'Fast tide! Pearls drift one extra cell per move.':'Turn the tide. Clear a path to carry pearls off the board.';
   if(state.level===1&&!state.moves&&hint)tip='Swipe along the arrow to match three fruits';
   el('tip').textContent=tr(hammer?'Tap a fruit to break it':tip);
@@ -205,7 +208,9 @@ async function act(cmd,a=-1,b=-1){
   if(!out){
     cue('tap',.64);
     if(cmd==='swap')await slide({kind:'swap',falls:[[a,b,0],[b,a,0]],dir:state.dir},true);
-    busy=false;controls();el('tip').textContent=tr('No match. No turn used.');return;
+    busy=false;controls();
+    const pearl=state.board[a]===9||state.board[b]===9;
+    el('tip').textContent=tr(pearl?'Let the tide carry the pearl':'No match. No turn used.');return;
   }
   finish.hidden=true;
   const slot={shuffle:0,hammer:2,extra:1}[cmd];
