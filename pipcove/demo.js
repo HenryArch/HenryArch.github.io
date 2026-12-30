@@ -93,6 +93,13 @@ function controls(){
   if(spec.goal==='mix'&&!state.bubbles.length)tip='Only pearls left. Turn the tide toward the edge.';
   else if(spec.goal==='mix'&&!state.board.includes(9))tip='Just the bubbles left!';
   if(spec.driftFrom)tip=state.moves+1>=spec.driftFrom?'Fast tide! Pearls drift one extra cell per move.':'Turn the tide. Clear a path to carry pearls off the board.';
+  if(state.free[2]&&state.left>0){
+    const n=state.bubbles.length;
+    if((n===1||(n===2&&state.left<=4))&&state.bubbles.some(i=>state.board[i]!==9))
+      tip="Your free hammer can pop a bubble. Tap the fruit inside.";
+    if(spec.goal==='burst'&&state.progress+1===state.target&&state.board.some(v=>v>=10))
+      tip="One to go! Hit a power fruit with your free hammer.";
+  }
   if(state.level===1&&!state.moves&&hint)tip='Swipe along the arrow to match three fruits';
   if(hint&&advice)tip=advice.turns?'Turn tide ×%d, then swap the highlighted fruit.':'Tap a highlighted pair or swipe to swap.';
   el('tip').textContent=tr(hammer?'Tap a fruit to break it':tip,advice?.turns);

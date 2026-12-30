@@ -253,11 +253,35 @@ const Tide = (() => {
     if(!hammer){s.dir=(s.dir+1)%4;emit('tide')}
     return finish();
   }
+  // Only use visible fruit. Empty refill slots cannot participate in a match.
+  function comboTip(s,goal,fallback){
+    let best=fallback,high=0;
+    for(const [a,b] of choices(s.board)){
+      const hit=turn(s,'swap',a,b,true);
+      const activated=hit.progress-s.progress;
+      for(let k=0;k<4;k++){
+        const landed=Array(count).fill(9);
+        for(const line of lanes[(s.dir+k)%4]){
+          let dest=0;
+          for(const i of line)if(hit.board[i]!==null)landed[line[dest++]]=hit.board[i];
+        }
+        const waves=runs(landed);
+        const hits=waves.reduce((sum,r)=>sum+r.cells.filter(i=>power(landed[i])).length,0);
+        const made=waves.filter(r=>r.cells.length>=4).length;
+        const value=goal==='chain'?waves.length:activated*10+hits*6+made*3;
+        if(!value)continue;
+        const rank=value-k*0.1+(a===s.hint[0]&&b===s.hint[1]?0.05:0);
+        if(rank>high){high=rank;best={pair:[a,b],turns:k}}
+      }
+    }
+    return best;
+  }
   // Estimate the first clear and pearl travel separately. The same swap can be
   // useful on one tide and pointless on another. Do not predict random cascades.
   function coach(s){
     if(s.won||s.stuck)return {pair:[],turns:0};
     const spec=stages[s.level],fallback={pair:s.hint,turns:0};
+    if(spec.goal==='chain'||spec.goal==='burst')return comboTip(s,spec.goal,fallback);
     if(!['bubble','pick','pearl','mix'].includes(spec.goal))return fallback;
     if(s.level<=3&&!s.moves)return fallback;
     const pearls=s.board.includes(9);
