@@ -1,24 +1,36 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="果团小岛 · 滑动交换水果，控制四向潮汐，用连消戳破泡泡，把珍珠送到岸边。">
-<title>果团小岛 · Pip Cove</title>
+<title>Pip Cove: Fruit Match 3 · Turn tides and guide pearls</title>
+<meta name="description" content="Swap two fruits, then watch which way the board refills. Turn the tide for free to guide pearls to shore. Play 48 levels and an endless mode in your browser.">
+<link rel="canonical" href="https://henryarch.github.io/pipcove/">
+<link rel="alternate" hreflang="en" href="https://henryarch.github.io/pipcove/">
+<link rel="alternate" hreflang="en" href="https://henryarch.github.io/pipcove/zh.html">
+<link rel="alternate" hreflang="ja" href="https://henryarch.github.io/pipcove/ja.html">
+<link rel="alternate" hreflang="es" href="https://henryarch.github.io/pipcove/es.html">
+<link rel="alternate" hreflang="x-default" href="https://henryarch.github.io/pipcove/">
+<meta property="og:title" content="Pip Cove: Fruit Match 3 · Turn tides and guide pearls">
+<meta property="og:description" content="Swap two fruits, then watch which way the board refills. Turn the tide for free to guide pearls to shore. Play 48 levels and an endless mode in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://henryarch.github.io/pipcove/">
+<meta property="og:image" content="https://henryarch.github.io/pipcove/island.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pip Cove: Fruit Match 3", "description": "Swap two fruits, then watch which way the board refills. Turn the tide for free to guide pearls to shore. Play 48 levels and an endless mode in your browser.", "url": "https://henryarch.github.io/pipcove/", "inLanguage": "en", "image": "https://henryarch.github.io/pipcove/island.webp", "gamePlatform": ["Web", "iOS"], "genre": "Puzzle"}</script>
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="tide.css">
 </head>
 <body>
 <main>
 <aside>
-<div class="brand"><h1 id="brand">果团小岛</h1><span id="tag">PIP COVE</span></div>
+<div class="brand"><h1 id="brand">Pip Cove</h1><span id="tag">PIP COVE</span></div>
 <div class="islands">
 <div id="journey"></div>
-<nav id="nav"></nav>
+<nav id="nav"><select id="stage" aria-label="Select level"></select></nav>
 </div>
 </aside>
 <article>
 <section>
-<header><button id="sound"></button><button id="lang"></button><button id="reset"></button></header>
+<header><button id="sound"></button><select aria-label="Language" id="lang"><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="es">Español</option></select><button id="reset"></button></header>
 <div class="heading"><h2 id="level"></h2><b id="points"></b></div>
 <div class="hud"><label id="goal"></label><div id="track"><i></i></div><b id="step"></b></div>
 <div class="case">
@@ -31,9 +43,8 @@
 </section>
 </article>
 </main>
-<section id="preview"><h2 id="title"></h2><p id="intro"></p><div>
-<img src="home.webp" alt="Home" loading="lazy"><img src="board.webp" alt="Citrus Bay" loading="lazy">
-<img src="pearls.webp" alt="Pearl Inlet" loading="lazy"><img src="victory.webp" alt="Beacon" loading="lazy">
+<section id="preview"><h2>A match-3 puzzle where you steer the tide</h2><p>Swap two fruits, then watch which way the board refills. Turn the tide for free to guide pearls to shore. Play 48 levels and an endless mode in your browser.</p><p>Start at Citrus Bay. Slide the orange in row five one space right to trigger three cascades. Match four for a wave, five for a rainbow. On bubble levels, clear the fruit inside each bubble. On mixed levels, clear all bubbles and send every pearl to shore.</p><p>The browser demo resets on reload. The iPhone version is in development.</p><p><a lang="en" href="index.html">English</a> · <a lang="zh-Hans" href="zh.html">简体中文</a> · <a lang="ja" href="ja.html">日本語</a> · <a lang="es" href="es.html">Español</a></p><h3>iPhone preview</h3><div class="pair">
+<img src="home-en.webp" alt="Home" loading="lazy"><img src="board-en.webp" alt="Citrus Bay" loading="lazy">
 </div><a href="#level" id="back"></a></section>
-<script src="Tide.js"></script><script src="demo.js"></script>
+<script src="campaign.js"></script><script src="Tide.js"></script><script src="demo.js"></script>
 </body></html>

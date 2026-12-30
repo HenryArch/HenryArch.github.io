@@ -76,3 +76,31 @@ header button{padding:5px 8px}.hud{margin-bottom:9px;font-size:14px;padding:6px 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .cell:has(.guide){z-index:6}
 #finish img{max-height:12svh;object-fit:contain}
+select{font:inherit;color:var(--ink);font-weight:800;cursor:pointer;background:var(--cream);padding:7px 10px;border-radius:18px;border:0;box-shadow:0 2px #499da33b}
+#stage{background:#ffda62;max-width:200px}
+#preview p{line-height:1.7;font-weight:500}
+@media(max-width:790px),(max-aspect-ratio:1/1){
+ #stage{font-size:13px;max-width:154px;padding:5px}
+ #lang{font-size:11px;width:69px;padding:5px}
+ h1{font-size:clamp(20px,6.1vw,30px)}
+ .actions button{padding-inline:6px;font-size:clamp(12px,3.7vw,16px)}
+ .heading h2{font-size:clamp(16px,4.5vw,21px)}
+}
+@media(max-width:365px){
+ header{gap:4px;right:5px}
+ #reset{font-size:0;width:29px;height:29px;padding:0}
+ #reset::after{content:"↻";font-size:16px}
+ .brand h1{font-size:18px}
+ .hud{padding:5px 8px;font-size:12px}
+ #points{font-size:19px}
+}
+@media(max-height:700px) and (max-width:430px){
+ aside{height:18svh;min-height:92px}
+ article{padding-top:3px}
+ .heading{margin:4px}
+ #tip{font-size:12px;line-height:1.28;margin:10px 0 0}
+ .actions{margin-top:12px}
+ .actions button{padding-block:6px}
+ footer{margin-top:7px}
+}
+#preview div.pair{grid-template-columns:repeat(2,minmax(0,260px))}

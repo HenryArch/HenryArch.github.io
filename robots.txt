@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://henryarch.github.io/climbup/sitemap.xml
 Sitemap: https://henryarch.github.io/seedplot/sitemap.xml
+Sitemap: https://henryarch.github.io/pipcove/sitemap.xml

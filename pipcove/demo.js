@@ -1,8 +1,12 @@
 const el=id=>document.getElementById(id);
-let zh=true, sound=true, busy=false, selected=null, hammer=false, hint=true, pointer=null;
+let lang=document.documentElement.lang, sound=true, busy=false, selected=null, hammer=false, hint=true, pointer=null;
 let state,stepAngle=0;
 const built=new Set();
-const t=(cn,en)=>zh?cn:en;
+const tr=(key,n='')=>(words[lang]?.[key]??key).replace('%d',String(n));
+const count=Campaign.length-1;
+const goals={free:'Picked',fruit:'Harvest',pick:'Collect',chain:'Cascades',burst:'Activate powers',bubble:'Bubbles',pearl:'Pearls',mix:'Bubbles + pearls'};
+const tips={pick:'Only the marked fruit counts. Try a rainbow swap.',chain:'Trigger two or more waves in one move to count once.',burst:'Make powers with four or five. Activate them to count.',bubble:'Match fruit inside bubbles. Five make a rainbow.',pearl:'Pearls drift an extra cell per swap. Turn toward shore.',mix:'Pop all bubbles and land all pearls. Pearls drift each move.'};
+const tileNames=['Orange','Berry','Grape','Pear','Pineapple','Peach','Apple','Blueberry','Melon','Pearl'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,65):ms));
 const board=el("board"),fx=el("fx"),finish=el("finish");
@@ -12,7 +16,7 @@ const cells=Array.from({length:49},(_,i)=>{
   board.appendChild(cell);return cell;
 });
 const sounds={};
-for(const name of ['tap','pop','tide','glint']){
+for(const name of ['tap','pop','tide','glint','power','pearl','cascade']){
   sounds[name]=new Audio(name+'.wav');
   sounds[name].preload='auto';
 }
@@ -37,7 +41,7 @@ function icon(v,i){
   return piece;
 }
 function render(s){
-  const names=zh?['橘子','草莓','葡萄','青梨','菠萝','桃子','苹果','蓝莓','西瓜','珍珠']:['Orange','Berry','Grape','Pear','Pineapple','Peach','Apple','Blueberry','Melon','Pearl'];
+  const names=tileNames.map(x=>tr(x));
   cells.forEach((c,i)=>{
     const v=s.board[i];
     c.className='cell'+(s.bubbles.includes(i)?' bubble':'');
@@ -50,9 +54,10 @@ function render(s){
     c.querySelector('.fruit')?.getAnimations().forEach(a=>a.cancel());
     c.setAttribute('aria-label',(i%7+1)+','+(Math.floor(i/7)+1)+' '+(v===null?'':names[v%10]));
   });
-  el('points').textContent=(s.points??s.score)+t(' 分',' pts');
-  const goal=state.target;
-  el('goal').textContent=[t('收集','Fruit'),t('收集水果','Fruit'),t('戳破泡泡','Bubbles'),t('送走珍珠','Pearls')][state.level]+'  '+(goal?Math.min(s.progress,goal)+' / '+goal:s.progress);
+  el('points').textContent=(s.points??s.score)+tr(' pts');
+  const goal=state.target,spec=Campaign[state.level];
+  const label=spec.goal==='pick'?tr(tileNames[spec.fruit]):tr(goals[spec.goal]);
+  el('goal').textContent=label+'  '+(goal?Math.min(s.progress,goal)+' / '+goal:s.progress);
   el('track').hidden=!goal;
   el('track').firstElementChild.style.width=(goal?Math.min(100,s.progress*100/goal):0)+'%';
   if(stepAngle%4!==s.dir)stepAngle+=(s.dir+4-stepAngle%4)%4;
@@ -60,32 +65,36 @@ function render(s){
 }
 function controls(){
   for(const button of document.querySelectorAll('header button,nav button,.actions button'))button.disabled=busy;
-  el('lang').textContent=t('EN','中文');
-  el('reset').textContent='↻ '+t('重玩','Retry');
-  el('sound').textContent=sound?t('音效 开','Sound on'):t('音效 关','Sound off');
-  el('brand').textContent=t('果团小岛','Pip Cove');
-  el('tag').textContent=t('PIP COVE','TIDAL HARVEST');
-  el('journey').textContent=t('小岛建设','Your island')+'  '+built.size+' / 3';
-  el('nav').innerHTML=[1,2,3,0].map(i=>'<button data-level="'+i+'" class="'+(state.level===i?'active':'')+'" '+(busy?'disabled':'')+'>'+(i||'∞')+'</button>').join('');
-  const names=zh?['自由潮汐','橘子湾','泡泡礁','珍珠港湾']:['Free play','Citrus Bay','Bubble Reef','Pearl Inlet'];
-  el('level').textContent=(state.level?t('第 '+state.level+' 关 · ','Level '+state.level+' · '):'')+names[state.level];
-  el('step').textContent=state.level?t('剩 '+state.left+' 步',state.left+' left'):t('无限步','∞');
-  el('turn').firstElementChild.textContent=t('转潮','Turn');
-  el('hint').textContent=t('提示','Hint');
-  el('hammer').textContent=hammer?t('取消','Cancel'):t('小锤','Hammer');
+  el('lang').value=lang;
+  el('lang').disabled=busy;
+  el('reset').setAttribute('aria-label',tr('Retry'));
+  el('reset').textContent='↻ '+tr('Retry');
+  el('sound').textContent=tr(sound?'Sound on':'Sound off');
+  el('brand').textContent=tr('Pip Cove');
+  el('tag').textContent=lang==='zh-Hans'?'PIP COVE':'TIDAL HARVEST';
+  el('journey').textContent=tr('Levels')+'  '+built.size+' / '+count;
+  const nav=el('stage');
+  if(nav.dataset.lang!==lang){
+    nav.replaceChildren(...Campaign.slice(1).map(l=>new Option(l.id+' · '+tr(l.en),l.id)));
+    nav.add(new Option('∞ · '+tr('Free play'),0));nav.dataset.lang=lang;
+  }
+  nav.disabled=busy;nav.value=state.level;
+  const spec=Campaign[state.level];
+  el('level').textContent=(state.level?tr('Level %d',state.level)+' · ':'')+tr(spec.en);
+  el('step').textContent=state.level?tr('%d left',state.left):'∞';
+  el('turn').firstElementChild.textContent=tr('Turn');
+  el('hint').textContent=tr('Hint');
+  el('hammer').textContent=tr(hammer?'Cancel':'Hammer');
   el('hammer').classList.toggle('active',hammer);
-  el('shuffle').textContent=t('洗牌','Mix');
+  el('shuffle').textContent=tr('Mix');
   el('hammer').disabled=busy||!state.free[2];el('shuffle').disabled=busy||!state.free[0];
-  el('tip').textContent=hammer?t('点一颗水果敲碎它','Tap a fruit to smash it'):state.level===1&&!state.moves&&hint&&state.free[0]&&state.free[2]&&state.dir===0?
-    t('按箭头向右滑动橘子，试试第一次连消','Swipe the orange to the right for your first cascade'):
-    state.level===2?t('消掉泡泡里的水果。五连造彩虹果，交换清除同色。','Pop bubbles. Swap a rainbow to clear a whole color.'):
-    state.level===3?t('转潮选择出口，消除珍珠前方的水果，送它到岸。','Turn the tide, then clear a path for pearls to reach the edge.'):
-    t('每步后水流会转向。四连造冲击果，五连造彩虹果。','The tide turns each move. Four make a wave, five a rainbow.');
-  el('gallery').textContent=t('预览 iPhone 版 ↓','iPhone preview ↓');
-  el('support').textContent=t('玩法','How to play');el('privacy').textContent=t('隐私','Privacy');
-  el('title').textContent=t('果团小岛 · iPhone 版开发中','Pip Cove for iPhone · In development');
-  el('intro').textContent=t('从橘子湾出发，建造码头、经营果摊、点亮灯塔。','Build a pier, open the fruit stand and light the beacon.');
-  el('back').textContent=t('回到试玩 ↑','Return to game ↑');
+  let tip=tips[spec.goal]||'Tide turns each move. Match 4 for a wave, 5 for a rainbow.';
+  if(spec.driftFrom)tip=state.moves+1>=spec.driftFrom?'Fast tide! Pearls drift one extra cell per move.':'Turn the tide. Clear a path to carry pearls off the board.';
+  if(state.level===1&&!state.moves&&hint)tip='Swipe along the arrow to match three fruits';
+  el('tip').textContent=tr(hammer?'Tap a fruit to break it':tip);
+  el('gallery').textContent=tr('Preview ↓');
+  el('support').textContent=tr('How to play');el('privacy').textContent=tr('Privacy');
+  el('back').textContent=tr('Back to game ↑');
 }
 function mark(){
   board.querySelector('.guide')?.remove();
@@ -102,17 +111,17 @@ function mark(){
 function start(n){
   if(busy)return;
   state=Tide.create(n,n?undefined:Math.floor(Math.random()*4294967296));
-  selected=null;hint=!!n;hammer=false;stepAngle=state.dir;
+  selected=null;hint=n>0&&n<=3;hammer=false;stepAngle=state.dir;
   finish.hidden=true;fx.replaceChildren();render(state);controls();mark();
 }
 function end(){
   finish.hidden=false;
   el('stars').textContent=state.won?'★'.repeat(state.stars)+'☆'.repeat(3-state.stars):'✦';
-  el('message').textContent=state.won?[null,t('码头建成啦','Pier built!'),t('果摊开张啦','Shop open!'),t('灯塔点亮啦','Beacon lit!')][state.level]:t('步数用完啦','Out of moves');
-  el('gift').innerHTML=(state.won?'<img alt="" width="190" style="max-width:100%;display:block;margin:0 auto 8px" src="atoll'+state.level+'.webp">':'')+state.score+t(' 分 · 最高 '+state.chain+' 连消',' pts · Chain ×'+state.chain);
-  el('next').textContent=state.won?(state.level===3?t('自由潮汐','Free play'):t('下一关','Next level')):t('加 3 步','+3 turns');
+  el('message').textContent=tr(state.won?([null,'Pier built','Fruit stand open','Beacon lit'][state.level]||(state.level===count?'All clear!':'Harvest!')):'Out of moves');
+  el('gift').innerHTML=(state.won?'<img alt="" width="190" style="max-width:100%;display:block;margin:0 auto 8px" src="atoll'+Math.min(state.level,3)+'.webp">':'')+state.score+tr(' pts')+' · '+tr('Best chain ×%d',state.chain);
+  el('next').textContent=tr(state.won?(state.level===count?'Free play':'Next level'):'+3 moves');
   el('next').hidden=!state.won&&!state.free[1];
-  el('again').textContent=t('重玩','Retry');
+  el('again').textContent=tr('Retry');
 }
 function animate(node,frames,ms){
   return node.animate(frames,{duration:reduce?20:ms,fill:'forwards',easing:'ease-out'});
@@ -147,36 +156,42 @@ async function slide(e,reverse=false){
   await sleep(duration);
 }
 async function play(e){
-  if(e.kind==='flow'||e.kind==='swap'){
+  if(e.kind==='flow'||e.kind==='swap'||e.kind==='drift'){
     if(e.kind==='swap')cue('tap');
     await slide(e);
   }else if(e.kind==='pop'||e.kind==='pearl'){
-    cue(e.rays.length||e.kind==='pearl'?'glint':'pop',Math.min(1.65,.94+.13*e.chain));
+    cue(e.kind==='pearl'?'pearl':e.rays.length?'power':e.chain>1?'cascade':'pop',Math.min(1.48,1+.095*Math.max(0,e.chain-1)),.67);
+    let last=0;
+    const parts=Math.max(2,Math.min(10,Math.floor(100/e.removed.length)));
     for(const i of e.removed){
       const fruit=cells[i].querySelector('.fruit');
-      animate(fruit,[{scale:1},{scale:1.29,offset:.38},{scale:.04,opacity:0}],245);
-      for(let j=0;j<9;j++){
-        const a=j*.698+i,r=32+Math.random()*49;
-        splash(i,'border-radius:60%;width:7px;height:9px;background:'+['#ffdb34','#ff7f81','#ffffff','#9fff50'][j%4],
-          [{transform:'scale(0)'},{transform:'scale(1.2)',offset:.21},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) scale(.3)',opacity:0}],440);
-      }
-    }
-    for(const [i,k] of e.rays){
-      const ring=k===3;
-      splash(i,ring?'width:55px;height:55px;border:6px solid white;border-radius:50%;box-shadow:0 0 16px gold':
-        'height:10px;width:210%;background:white;box-shadow:0 0 22px gold;rotate:'+(k===1?0:90)+'deg;transform-origin:0 0',
-        [{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,-50%) scale('+(ring?13:1.4)+')',opacity:0}],375);
+      const distances=e.rays.flatMap(([from,k])=>{
+        const x=Math.abs(from%7-i%7),y=Math.abs(Math.floor(from/7)-Math.floor(i/7));
+        return k===3||k===1&&!y||k===2&&!x?[x+y]:[];
+      });
+      const delay=distances.length?Math.min(170,27*Math.min(...distances)):0;
+      last=Math.max(last,delay);
+      const motion=animate(fruit,[{scale:1},{scale:1.26,offset:.38},{scale:.04,opacity:0}],215);
+      if(!reduce)motion.effect.updateTiming({delay});
+      const hue=fruit.querySelector('.eye')?.style.background||'#81eaff';
+      if(!reduce)setTimeout(()=>{
+        if(e.removed.length<16||delay===0)splash(i,'width:28px;height:28px;border-radius:50%;border:2px solid #fff',
+            [{transform:'translate(-50%,-50%) scale(.6)'},{transform:'translate(-50%,-50%) scale(1.9)',opacity:0}],230);
+        for(let j=0;j<parts;j++){
+          const a=j*Math.PI*2/parts+i,r=23+Math.random()*33;
+          splash(i,'border-radius:60%;width:7px;height:8px;background:'+(j%3?hue:'#fff'),
+            [{transform:'scale(0)'},{transform:'scale(1.2)',offset:.21},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) scale(.3)',opacity:0}],355);
+        }
+      },delay+48);
     }
     const delta=e.points-parseInt(el('points').textContent);
     splash(-1,'',[{transform:'translateY(18px) scale(.6)'},{transform:'translateY(0) scale(1.1)',offset:.35},{transform:'translateY(-65px)',opacity:0}],680,
-      (e.kind==='pearl'?t('到岸！','Ashore!'):e.chain>1?t(e.chain+' 连消','Chain ×'+e.chain):'')+' +'+delta);
-    await sleep(280);
+      (e.kind==='pearl'?tr('Pearl ashore!'):e.chain>1?tr('Cascade ×%d',e.chain):'')+' +'+delta);
+    await sleep(235+last);
   }else if(e.kind==='tide'){
-    cue('tide',1.28,.26);
-    const [x,y]=[[0,1],[-1,0],[0,-1],[1,0]][e.dir];
-    splash(-1,'inset:0;background:linear-gradient('+(x?'90deg':'0deg')+',transparent 40%,#aefffda6,transparent 60%)',
-      [{transform:'translate('+-60*x+'%,'+-60*y+'%)'},{transform:'translate('+60*x+'%,'+60*y+'%)'}],340);
-    render(e);await sleep(340);return;
+    render(e);
+    if(!reduce)el('direction').animate([{scale:1},{scale:1.25},{scale:1}],{duration:260});
+    await sleep(160);return;
   }else if(e.kind==='shuffle'){
     cue('tide');board.querySelectorAll('.fruit').forEach(n=>animate(n,[{scale:1},{scale:.1,rotate:'140deg'}],220));await sleep(225);
   }
@@ -189,7 +204,7 @@ async function act(cmd,a=-1,b=-1){
   if(!out){
     cue('tap',.64);
     if(cmd==='swap')await slide({kind:'swap',falls:[[a,b,0],[b,a,0]],dir:state.dir},true);
-    busy=false;controls();el('tip').textContent=t('这一步无法消除，不扣步数','No match. No turn used.');return;
+    busy=false;controls();el('tip').textContent=tr('No match. No turn used.');return;
   }
   finish.hidden=true;
   const slot={shuffle:0,hammer:2,extra:1}[cmd];
@@ -226,13 +241,14 @@ board.onpointerup=e=>{
   if(nextX>=0&&nextX<7&&nextY>=0&&nextY<7)act('swap',i,nextY*7+nextX);
 };
 board.onclick=e=>{if(!e.detail&&e.target.matches('.cell'))choose(+e.target.dataset.i)};
-el('turn').onclick=()=>act('rotate');
+el('turn').onclick=()=>{cue('tide',1.15,.22);act('rotate')};
 el('shuffle').onclick=()=>act('shuffle');
 el('hint').onclick=()=>{hammer=false;selected=null;hint=!hint;controls();mark();cue('tap')};
 el('hammer').onclick=()=>{hint=false;selected=null;hammer=!hammer;mark();controls()};
-el('next').onclick=()=>state.won?start(state.level%3===0?0:state.level+1):act('extra');
+el('next').onclick=()=>state.won?start(state.level===count?0:state.level+1):act('extra');
 el('again').onclick=el('reset').onclick=()=>start(state.level);
-el('lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh-Hans':'en';controls();render(state);mark();if(!finish.hidden)end()};
+el('lang').onchange=e=>{lang=e.target.value;document.documentElement.lang=lang;controls();render(state);mark();if(!finish.hidden)end()};
 el('sound').onclick=()=>{sound=!sound;cue('tap');controls()};
-el('nav').onclick=e=>{if(e.target.dataset.level!==undefined)start(+e.target.dataset.level)};
-start(1);
+el('stage').onchange=e=>start(+e.target.value);
+const fromLink=Number(new URLSearchParams(location.search).get('level')??1);
+start(Campaign[fromLink]?fromLink:1);

@@ -7,13 +7,13 @@ const Tide = (() => {
   const cols=rows.map((_,x)=>rows.map(row=>row[x]));
   const reverse=lanes=>lanes.map(line=>line.slice().reverse());
   const lanes=[reverse(cols),rows,cols,reverse(rows)]; // exit first
-  const palettes=[[0,1,2,3,4,7],[0,1,2,3,4],[0,2,3,5,7],[1,2,4,6,8]];
-  const seeds=[0,68,12,17];
+  const stages=typeof Campaign==='undefined'?require('./Levels.json'):Campaign;
+  const palette=s=>stages[s.level].palette;
   const random=(s,n)=>{
     s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;
     return Math.floor(s.seed/4294967296*n);
   };
-  const pick=s=>palettes[s.level][random(s,palettes[s.level].length)];
+  const pick=s=>palette(s)[random(s,palette(s).length)];
   const power=v=>Math.floor(v/10);
   const color=v=>v===9||v>=30?-1:v%10;
   const valid=i=>Number.isInteger(i)&&i>=0&&i<count;
@@ -41,7 +41,22 @@ const Tide = (() => {
   function legal(board,a,b){
     if(!adjacent(a,b)||board[a]===9||board[b]===9)return false;
     if((power(board[a])&&power(board[b]))||board[a]>=30||board[b]>=30)return true;
-    return board[a]!==board[b]&&runs(swap(board,a,b)).some(r=>r.cells.includes(a)||r.cells.includes(b));
+    if(board[a]===board[b])return false;
+    // Only runs touching one of the exchanged cells can be new.
+    function completes(i,j){
+      const c=color(board[j]);
+      for(const step of [1,N]){
+        let size=1;
+        for(const delta of [-step,step]){
+          for(let k=i+delta;k>=0&&k<count&&k!==j&&color(board[k])===c;k+=delta){
+            if(step===1&&Math.floor(k/N)!==Math.floor(i/N))break;
+            if(++size>=3)return true;
+          }
+        }
+      }
+      return false;
+    }
+    return completes(a,b)||completes(b,a);
   }
   function choices(board){
     const options=[];
@@ -55,8 +70,12 @@ const Tide = (() => {
         runs(v).reduce((sum,r)=>sum+r.cells.length**2+10*r.cells.filter(i=>power(v[i])).length,0)
         -Math.abs(b%N-3)*0.1-Math.abs(Math.floor(b/N)-3)*0.1;
     };
-    const options=choices(board);
-    return options.sort((a,b)=>score(b)-score(a))[0]||[];
+    let best=[],high=-Infinity;
+    for(const option of choices(board)){
+      const value=score(option);
+      if(value>high){high=value;best=option}
+    }
+    return best;
   }
   function fill(s){
     // Generate a stable playable board. When changing colors, keep pearls and power types.
@@ -66,7 +85,7 @@ const Tide = (() => {
         const old=s.board[i]||0;
         if(old===9||old>=30){board.push(old);continue}
         let c=pick(s);
-        const set=palettes[s.level];
+        const set=palette(s);
         while((i%N>=2&&color(board[i-1])===c&&color(board[i-2])===c)||
             (i>=14&&color(board[i-N])===c&&color(board[i-14])===c)){
           c=set[(set.indexOf(c)+1)%set.length];
@@ -79,19 +98,20 @@ const Tide = (() => {
     throw Error("No playable deal");
   }
   function create(level,seed){
-    if(!Number.isInteger(level)||level<0||level>3)throw Error("Unknown island");
-    const s={level,seed:(seed??seeds[level])>>>0,board:[],dir:[0,0,1,0][level],
-      bubbles:level===2?[8,12,17,24,31,36,40]:[], moves:0, left:[0,10,18,18][level],
-      target:[0,28,7,3][level],progress:0,score:0,chain:0,won:false,stuck:false,stars:0,
+    const spec=stages[level];
+    if(!Number.isInteger(level)||!spec||level!==spec.id)throw Error('Unknown island');
+    const s={level,seed:(seed??spec.seed)>>>0,board:[],dir:spec.dir,
+      bubbles:spec.bubbles.slice(), moves:0, left:spec.moves,
+      target:spec.target,progress:0,score:0,chain:0,won:false,stuck:false,stars:0,
       free:[true,true,true],hint:[]};
-    if(level===3)for(const i of [10,22,33])s.board[i]=9;
+    for(const i of spec.pearls)s.board[i]=9;
     fill(s);
     return s;
   }
   function turn(input,cmd,a=-1,b=-1){
     if(input.won||(input.stuck&&cmd!=="extra"))return null;
     const s={...input,free:input.free.slice(),bubbles:input.bubbles.slice(),board:input.board.slice()};
-    const events=[],fruit=[];
+    const spec=stages[s.level],events=[],fruit=[];
     let chain=0,board=s.board;
     function emit(kind,extra={}){
       events.push({kind,board:board.slice(),bubbles:s.bubbles.slice(),dir:s.dir,
@@ -183,15 +203,35 @@ const Tide = (() => {
       }
       for(const [i,v] of saved){targets.delete(i);board[i]=v}
       const removed=[...targets];
-      for(const i of removed){fruit.push(board[i]%10);board[i]=null}
-      if(s.level===2){
+      for(const i of removed){
+        const f=board[i]%10;
+        if(spec.goal==='pick'&&f===spec.fruit)s.progress++;
+        if(spec.goal==='burst'&&power(board[i])>0)s.progress++;
+        fruit.push(f);board[i]=null;
+      }
+      if(spec.goal==='chain'&&chain===2)s.progress++;
+      if(spec.goal==='fruit'||spec.goal==='free')s.progress+=removed.length;
+      if(s.bubbles.length){
+        const before=s.bubbles.length;
         s.bubbles=s.bubbles.filter(i=>!targets.has(i));
-        s.progress=s.target-s.bubbles.length;
-      }else if(s.level!==3)s.progress+=removed.length;
+        s.progress+=before-s.bubbles.length;
+      }
       s.score+=removed.length*10*chain+saved.size*40;
       s.chain=Math.max(s.chain,chain);
       emit("pop",{removed,rays});flow();
-      if(s.level===3){
+      if(spec.pearls.length){
+        // From chapter one’s second pearl puzzle the current nudges pearls one
+        // extra square per swap, even when that lane had no empty space.
+        if(spec.drift&&s.moves>=(spec.driftFrom||1)&&first&&!hammer){
+          const falls=[];
+          for(const line of lanes[s.dir])for(let k=1;k<N;k++){
+            const a=line[k],b=line[k-1];
+            if(board[a]!==9||board[b]===9)continue;
+            [board[a],board[b]]=[board[b],board[a]];
+            falls.push([a,b,1],[b,a,1]);k++;
+          }
+          if(falls.length)emit('drift',{falls});
+        }
         for(;;){
           const exits=lanes[s.dir].map(l=>l[0]).filter(i=>board[i]===9);
           if(!exits.length)break;
@@ -210,7 +250,7 @@ const Tide = (() => {
     if(!hammer){s.dir=(s.dir+1)%4;emit('tide')}
     return finish();
   }
-  return {create,turn,choices,runs,hint,legal};
+  return {create,turn,choices,runs,hint,legal,stages};
 })();
 function tideRequest(text){
   const p=JSON.parse(text);
