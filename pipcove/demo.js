@@ -67,6 +67,8 @@ function render(s){
 function controls(){
   for(const button of document.querySelectorAll('header button,nav button,.actions button'))button.disabled=busy;
   el('lang').value=lang;
+  const storeLabel={en:'Get on the App Store','zh-Hans':'在 App Store 下载',ja:'App Store で入手',es:'Ver en App Store'};
+  document.querySelectorAll('.store').forEach(link=>link.textContent=storeLabel[lang] ?? storeLabel.en);
   el('lang').disabled=busy;
   el('reset').setAttribute('aria-label',tr('Retry'));
   el('reset').textContent='↻ '+tr('Retry');
